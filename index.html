@@ -11,12 +11,28 @@
   <script src="config.js"></script><script defer src="app.js"></script>
 </head>
 <body>
-<header class="site-header"><a class="brand" href="#"><span class="brand-mark">R</span><span>ROOPAM <small>JEWELLERY</small></span></a><nav><a href="#collection">Collection</a><a href="#story">Our Story</a><a class="admin-link" href="#admin">Admin</a></nav></header>
+<header class="site-header"><a class="brand" href="#"><span class="brand-mark">R</span><span>ROOPAM <small>JEWELLERY</small></span></a><nav><a href="#collection">Collection</a><a href="#story">Our Story</a><a href="#customer">Customer Login</a><a class="admin-link" href="#admin">Admin</a></nav></header>
 <main>
 <section class="hero"><div class="hero-copy"><p class="eyebrow">CRAFTED TO BE TREASURED</p><h1>Elegance that<br><em>stays with you.</em></h1><p class="hero-intro">Discover thoughtful designs for every moment worth celebrating.</p><a class="button button-gold" href="#collection">Explore collection</a></div><div class="hero-art" role="img" aria-label="Elegant gold jewellery display"><div class="hero-orbit"></div><div class="hero-caption">THE ART OF GIFTING</div></div></section>
 <section id="collection" class="collection section-wrap"><div class="section-heading"><div><p class="eyebrow">THE ROOPAM EDIT</p><h2>Our collection</h2></div><p>Pieces chosen to make every day feel special.</p></div><div id="product-grid" class="product-grid"><div class="empty-state">Our collection is being prepared. Please visit again soon.</div></div></section>
 <section id="story" class="story"><p class="eyebrow">A LITTLE MORE PERSONAL</p><h2>Jewellery for your<br>own kind of beautiful.</h2><p>At ROOPAM JEWELLERY, every piece is an invitation to celebrate your style, your milestones and your memories.</p></section>
 </main>
+<section id="customer" class="customer-section section-wrap">
+  <div class="section-heading"><div><p class="eyebrow">YOUR ROOPAM ACCOUNT</p><h2>Customer sign in</h2></div><p>Sign in securely with your Google account.</p></div>
+  <div class="customer-panel">
+    <p id="customer-status" class="muted">Continue with Google to create or access your customer account.</p>
+    <button id="google-signin-button" class="button button-maroon" type="button">Continue with Google</button>
+    <form id="customer-profile-form" hidden>
+      <h3>Complete your registration</h3>
+      <p class="muted">Please provide your mobile number to complete your customer profile. No SMS OTP is used, so the number is not verified.</p>
+      <label>Full name<input id="customer-full-name" type="text" autocomplete="name" required></label>
+      <label>Mobile number<input id="customer-mobile" type="tel" inputmode="tel" autocomplete="tel" placeholder="Enter your mobile number" pattern="[0-9+() -]{10,18}" required></label>
+      <button class="button button-gold" type="submit">Save customer details</button>
+    </form>
+    <button id="customer-signout-button" class="button button-outline" type="button" hidden>Sign out</button>
+    <p id="customer-message" class="form-message" aria-live="polite"></p>
+  </div>
+</section>
 <footer><span>© <span id="year"></span> ROOPAM JEWELLERY</span><a href="#admin">Store administration</a></footer>
 <section id="admin" class="admin-section section-wrap"><div class="admin-top"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Admin dashboard</h2></div><a href="#" class="text-link">Back to store</a></div><div id="admin-auth" class="admin-panel"><h3>Administrator sign in</h3><p class="muted">Sign in with the authorised store administrator account.</p><form id="login-form"><label>Email<input id="admin-email" type="email" autocomplete="username" required></label><label>Password<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="button button-maroon" type="submit">Sign in</button><p id="login-message" class="form-message" aria-live="polite"></p></form></div>
 <div id="admin-workspace" class="admin-panel" hidden><div class="admin-toolbar"><div><h3>Products</h3><p class="muted">Add and maintain the products displayed in your store.</p></div><button id="signout-button" class="button button-outline">Sign out</button></div>
