@@ -12,6 +12,7 @@ create table if not exists public.store_settings (
 insert into public.store_settings (id) values (true) on conflict (id) do nothing;
 alter table public.store_settings enable row level security;
 grant select on public.store_settings to anon, authenticated;
+grant update on public.store_settings to authenticated;
 drop policy if exists "Store payment settings are public to read" on public.store_settings;
 create policy "Store payment settings are public to read" on public.store_settings
 for select to anon, authenticated using (true);
