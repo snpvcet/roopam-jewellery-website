@@ -1,6 +1,5 @@
-// Public browser configuration only. Never place a Supabase service_role/secret key here.
 window.ROOPAM_CONFIG = {
-  supabaseUrl: "YOUR_SUPABASE_PROJECT_URL",
-  supabaseAnonKey: "YOUR_SUPABASE_PUBLISHABLE_OR_ANON_KEY",
+  supabaseUrl: "https://phociaihfvfsqhxaochv.supabase.co",
+  supabaseAnonKey: "sb_publishable_C5JI8TGcMl8nhgDrOe8W_g_g3ysRlxe",
   storageBucket: "product-images"
 };
