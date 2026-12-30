@@ -68,7 +68,7 @@
   $("google-signin-button").addEventListener("click",async()=>{
     if(!db){message("customer-message","Please configure Supabase first.");return;}
     message("customer-message","Redirecting to Google…");
-    const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/#customer"}});
+    const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin}});
     if(error)message("customer-message",error.message);
   });
   $("customer-profile-form").addEventListener("submit",async e=>{
