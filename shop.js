@@ -14,12 +14,6 @@
   const cartCount = () => cart.reduce((n,x)=>n+x.quantity,0);
   const cartTotal = () => cart.reduce((n,x)=>n+(Number(x.price)*x.quantity),0);
 
-  async function renderProducts(){
-    const grid=$("product-grid"); if(!grid) return;
-    const {data,error}=await db.from("products").select("id,product_code,name,category,price,weight_g,description,image_urls,stock_qty").eq("is_published",true).order("created_at",{ascending:false});
-    if(error) return;
-    grid.innerHTML=data.length?data.map(p=>'<article class="product-card"><img loading="lazy" src="'+esc((p.image_urls||[])[0]||"")+'" alt="'+esc(p.name)+'"><div class="product-info"><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||"ROOPAM Collection")+'</p><div class="price">'+money(p.price)+'</div><small class="product-stock">'+(p.stock_qty>0?'Available':'Currently out of stock')+'</small><button class="button button-maroon add-cart" data-id="'+p.id+'" '+(p.stock_qty<1?'disabled':'')+'>Add to cart</button></div></article>').join(""):'<div class="empty-state">Our collection is being prepared. Please visit again soon.</div>';
-  }
   function renderCart(){
     $("cart-count").textContent=cartCount();
     const list=$("cart-items");
@@ -89,7 +83,8 @@
     };
     const {data:orderId,error}=await db.rpc("create_roopam_order",{p_items:cart.map(x=>({product_id:x.id,quantity:x.quantity})),p_address:address});
     if(error){showMessage("checkout-message","Could not create order: "+error.message);return;}
-    const total=cartTotal();
+    const {data:createdOrder}=await db.from("orders").select("total_amount").eq("id",orderId).single();
+    const total=Number(createdOrder?.total_amount||cartTotal());
     cart=[];saveCart();renderCart();
     $("checkout-form").hidden=true;
     showMessage("checkout-message","Order created. Pay the exact amount and submit your payment proof below.");
@@ -165,6 +160,6 @@
     if(error)alert("Could not update order: "+error.message);else await loadAdminOrders();
   });
   db.auth.onAuthStateChange(()=>setTimeout(()=>{loadAdminSettings();refreshOrders();},0));
-  renderCart();renderProducts();refreshOrders();
+  renderCart();refreshOrders();
   setTimeout(()=>{loadAdminSettings();},800);
 })();
