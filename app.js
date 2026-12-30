@@ -6,6 +6,39 @@
   const money = n => new Intl.NumberFormat("en-IN",{style:"currency",currency:"INR",maximumFractionDigits:2}).format(Number(n||0));
   $("year").textContent = new Date().getFullYear();
   const message = (id, text) => { $(id).textContent = text || ""; };
+  async function refreshCustomer(){
+    if(!db){$("customer-status").textContent="Please configure Supabase before signing in.";return;}
+    const {data:{session},error:sessionError}=await db.auth.getSession();
+    if(sessionError){message("customer-message",sessionError.message);return;}
+    if(!session){
+      $("customer-status").textContent="Continue with Google to create or access your customer account.";
+      $("google-signin-button").hidden=false;
+      $("customer-profile-form").hidden=true;
+      $("customer-signout-button").hidden=true;
+      return;
+    }
+    const user=session.user;
+    $("google-signin-button").hidden=true;
+    $("customer-signout-button").hidden=false;
+    const {data:profile,error}=await db.from("customer_profiles").select("full_name,mobile_number").eq("user_id",user.id).maybeSingle();
+    if(error){
+      $("customer-status").textContent="Your Google account is signed in, but the customer profile table is not ready. Please contact the store administrator.";
+      message("customer-message",error.message);
+      $("customer-profile-form").hidden=true;
+      return;
+    }
+    if(profile){
+      $("customer-status").textContent="Welcome, "+(profile.full_name||user.email)+". Your customer profile is complete.";
+      $("customer-profile-form").hidden=true;
+      message("customer-message","");
+    }else{
+      $("customer-status").textContent="Google account signed in: "+(user.email||""). "Complete the details below to finish registration.";
+      $("customer-full-name").value=user.user_metadata?.full_name||user.user_metadata?.name||"";
+      $("customer-profile-form").hidden=false;
+      message("customer-message","");
+    }
+  }
+
   const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function loadPublicProducts(){
     if(!db) return;
@@ -31,6 +64,31 @@
     if(error){$("admin-product-list").textContent="Unable to load products: "+error.message;return;}
     $("admin-product-list").innerHTML=data.length?data.map(p=>'<div class="admin-product-row"><img src="'+esc((p.image_urls||[])[0]||"")+'" alt=""><div class="grow"><strong>'+esc(p.product_code)+' · '+esc(p.name)+'</strong><small>'+money(p.price)+' · '+(p.is_published?"Published":"Draft")+' · Stock '+p.stock_qty+'</small></div><button class="button button-outline" data-edit="'+p.id+'">Edit</button><button class="button button-outline" data-delete="'+p.id+'">Delete</button></div>').join(""):"<p class='muted'>No products added yet.</p>";
   }
+
+  $("google-signin-button").addEventListener("click",async()=>{
+    if(!db){message("customer-message","Please configure Supabase first.");return;}
+    message("customer-message","Redirecting to Google…");
+    const {error}=await db.auth.signInWithOAuth({provider:"google",options:{redirectTo:window.location.origin+"/#customer"}});
+    if(error)message("customer-message",error.message);
+  });
+  $("customer-profile-form").addEventListener("submit",async e=>{
+    e.preventDefault();
+    const {data:{user},error:userError}=await db.auth.getUser();
+    if(userError||!user){message("customer-message","Please sign in with Google again.");return;}
+    const fullName=$("customer-full-name").value.trim();
+    const mobile=$("customer-mobile").value.trim();
+    if(!fullName||!mobile){message("customer-message","Please enter your name and mobile number.");return;}
+    message("customer-message","Saving your details…");
+    const {error}=await db.from("customer_profiles").upsert({user_id:user.id,full_name:fullName,mobile_number:mobile},{onConflict:"user_id"});
+    if(error){message("customer-message","Could not save your details: "+error.message);return;}
+    message("customer-message","Registration completed successfully. Your mobile number has been saved but not OTP-verified.");
+    await refreshCustomer();
+  });
+  $("customer-signout-button").addEventListener("click",async()=>{
+    const {error}=await db.auth.signOut();
+    if(error)message("customer-message",error.message);
+    await refreshCustomer();
+  });
   $("login-form").addEventListener("submit",async e=>{e.preventDefault();if(!db){message("login-message","Please configure Supabase first.");return;}message("login-message","Signing in…");const {error}=await db.auth.signInWithPassword({email:$("admin-email").value,password:$("admin-password").value});if(error){message("login-message",error.message);return;}await refreshAdmin();});
   $("signout-button").addEventListener("click",async()=>{await db.auth.signOut();await refreshAdmin();});
   $("reset-product").addEventListener("click",()=>{$("product-form").reset();$("product-id").value="";});
@@ -49,7 +107,7 @@
     if(edit){const {data,error}=await db.from("products").select("*").eq("id",edit).single();if(error)return; $("product-id").value=data.id;$("product-code").value=data.product_code;$("product-name").value=data.name;$("product-category").value=data.category;$("product-price").value=data.price;$("product-weight").value=data.weight_g||"";$("product-stock").value=data.stock_qty;$("product-description").value=data.description||"";$("product-published").checked=data.is_published;$("product-images").value="";window.scrollTo({top:$("product-form").getBoundingClientRect().top+scrollY-30,behavior:"smooth"});}
     if(del&&confirm("Delete this product?")){const {error}=await db.from("products").delete().eq("id",del);if(error)alert(error.message);else await loadAdminProducts();}
   });
-  if(db)db.auth.onAuthStateChange(()=>{setTimeout(refreshAdmin,0);});
-  loadPublicProducts();if(location.hash==="#admin")refreshAdmin();
+  if(db)db.auth.onAuthStateChange(()=>{setTimeout(()=>{refreshAdmin();refreshCustomer();},0);});
+  loadPublicProducts();if(db)refreshCustomer();if(location.hash==="#admin")refreshAdmin();
   window.addEventListener("hashchange",()=>{if(location.hash==="#admin")refreshAdmin();});
 })();
