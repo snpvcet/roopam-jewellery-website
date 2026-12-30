@@ -32,7 +32,7 @@
       $("customer-profile-form").hidden=true;
       message("customer-message","");
     }else{
-      $("customer-status").textContent="Google account signed in: "+(user.email||""). "Complete the details below to finish registration.";
+      $("customer-status").textContent="Google account signed in: "+(user.email||"")+". Complete the details below to finish registration.";
       $("customer-full-name").value=user.user_metadata?.full_name||user.user_metadata?.name||"";
       $("customer-profile-form").hidden=false;
       message("customer-message","");
