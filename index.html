@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4b1822"><meta name="description" content="Discover timeless jewellery at ROOPAM JEWELLERY.">
+  <title>ROOPAM JEWELLERY | Timeless Elegance</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header class="site-header"><a class="brand" href="#"><span class="brand-mark">R</span><span>ROOPAM <small>JEWELLERY</small></span></a><nav><a href="#collection">Collection</a><a href="#story">Our Story</a><a class="admin-link" href="#admin">Admin</a></nav></header>
+<main>
+<section class="hero"><div class="hero-copy"><p class="eyebrow">CRAFTED TO BE TREASURED</p><h1>Elegance that<br><em>stays with you.</em></h1><p class="hero-intro">Discover thoughtful designs for every moment worth celebrating.</p><a class="button button-gold" href="#collection">Explore collection</a></div><div class="hero-art" role="img" aria-label="Elegant gold jewellery display"><div class="hero-orbit"></div><div class="hero-caption">THE ART OF GIFTING</div></div></section>
+<section id="collection" class="collection section-wrap"><div class="section-heading"><div><p class="eyebrow">THE ROOPAM EDIT</p><h2>Our collection</h2></div><p>Pieces chosen to make every day feel special.</p></div><div id="product-grid" class="product-grid"><div class="empty-state">Our collection is being prepared. Please visit again soon.</div></div></section>
+<section id="story" class="story"><p class="eyebrow">A LITTLE MORE PERSONAL</p><h2>Jewellery for your<br>own kind of beautiful.</h2><p>At ROOPAM JEWELLERY, every piece is an invitation to celebrate your style, your milestones and your memories.</p></section>
+</main>
+<footer><span>© <span id="year"></span> ROOPAM JEWELLERY</span><a href="#admin">Store administration</a></footer>
+<section id="admin" class="admin-section section-wrap"><div class="admin-top"><div><p class="eyebrow">STORE MANAGEMENT</p><h2>Admin dashboard</h2></div><a href="#" class="text-link">Back to store</a></div><div id="admin-auth" class="admin-panel"><h3>Administrator sign in</h3><p class="muted">Sign in with the authorised store administrator account.</p><form id="login-form"><label>Email<input id="admin-email" type="email" autocomplete="username" required></label><label>Password<input id="admin-password" type="password" autocomplete="current-password" required></label><button class="button button-maroon" type="submit">Sign in</button><p id="login-message" class="form-message" aria-live="polite"></p></form></div>
+<div id="admin-workspace" class="admin-panel" hidden><div class="admin-toolbar"><div><h3>Products</h3><p class="muted">Add and maintain the products displayed in your store.</p></div><button id="signout-button" class="button button-outline">Sign out</button></div>
+<form id="product-form" class="product-form"><input id="product-id" type="hidden"><div class="form-grid"><label>Product code<input id="product-code" required placeholder="ER001"></label><label>Product name<input id="product-name" required placeholder="Classic Gold Earrings"></label><label>Category<select id="product-category" required><option value="">Choose category</option><option>Earrings</option><option>Bangles</option><option>Chains</option><option>Necklaces</option><option>Rings</option><option>Pendants</option><option>Other</option></select></label><label>Price (₹)<input id="product-price" type="number" min="0" step="0.01" required></label><label>Weight (g)<input id="product-weight" type="number" min="0" step="0.001"></label><label>Stock quantity<input id="product-stock" type="number" min="0" step="1" value="0"></label><label class="full">Description<textarea id="product-description" rows="3"></textarea></label><label class="full">Product photographs<input id="product-images" type="file" accept="image/jpeg,image/png,image/webp" multiple><small>JPG, PNG or WebP. Keep each image under 5 MB.</small></label><label class="check-label"><input id="product-published" type="checkbox"> Publish on online store</label></div><div class="form-actions"><button class="button button-maroon" type="submit">Save product</button><button id="reset-product" class="button button-outline" type="button">Clear form</button></div><p id="product-message" class="form-message" aria-live="polite"></p></form><div id="admin-product-list" class="admin-product-list"></div></div></section>
+</body></html>
