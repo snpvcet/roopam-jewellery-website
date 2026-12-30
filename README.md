@@ -26,3 +26,24 @@ This repository is designed for Cloudflare Pages. Use **Connect to Git** and sel
 - Keep the repository separate from the existing Streamlit POS.
 - Database/POS synchronisation is a later phase; this first milestone only establishes the website and product catalogue.
 - Test with a non-admin account before launch.
+
+
+## Shopping cart and PhonePe QR checkout
+The checkout feature is added in `shop.js`. It uses:
+- A browser cart for product selection and quantity changes.
+- A Postgres RPC (`create_roopam_order`) that calculates the order total from current database prices.
+- Customer-owned orders and private payment-proof uploads protected by RLS.
+- An administrator panel to upload the PhonePe QR, set the UPI ID/instructions, review proofs, and approve/reject payments.
+- Stock is deducted only when an administrator marks an order as paid.
+
+### One-time checkout database setup
+After the existing base schema and customer profile table are present, run `supabase/checkout.sql` once in the ROOPAM-JEWELLERY project's SQL Editor. This creates the orders/settings tables, restricted RPC functions, RLS policies, and Storage buckets. Do not run it in another project.
+
+### Deploy the website
+After the database script has been run, download the latest repository ZIP, extract it, open Command Prompt in the website folder, and run:
+```bash
+npx wrangler deploy
+```
+Then sign in as the administrator, upload the PhonePe QR image, enter the UPI ID if desired, and save the payment settings. Test with a small-value order before accepting real customer payments.
+
+**Manual payment verification:** the website does not connect to PhonePe's payment network. Customers upload a screenshot/receipt; the administrator must independently confirm the exact credit in PhonePe or the bank account before approving the order. A screenshot alone is not proof of payment.
