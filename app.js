@@ -107,7 +107,7 @@
     if(edit){const {data,error}=await db.from("products").select("*").eq("id",edit).single();if(error)return; $("product-id").value=data.id;$("product-code").value=data.product_code;$("product-name").value=data.name;$("product-category").value=data.category;$("product-price").value=data.price;$("product-weight").value=data.weight_g||"";$("product-stock").value=data.stock_qty;$("product-description").value=data.description||"";$("product-published").checked=data.is_published;$("product-images").value="";window.scrollTo({top:$("product-form").getBoundingClientRect().top+scrollY-30,behavior:"smooth"});}
     if(del&&confirm("Delete this product?")){const {error}=await db.from("products").delete().eq("id",del);if(error)alert(error.message);else await loadAdminProducts();}
   });
-  if(db)db.auth.onAuthStateChange(()=>{setTimeout(()=>{refreshAdmin();refreshCustomer();},0);});
+  if(db)db.auth.onAuthStateChange(()=>{setTimeout(()=>{if(location.hash==="#admin")refreshAdmin();refreshCustomer();},0);});
   loadPublicProducts();if(db)refreshCustomer();if(location.hash==="#admin")refreshAdmin();
   window.addEventListener("hashchange",()=>{if(location.hash==="#admin")refreshAdmin();});
 })();
