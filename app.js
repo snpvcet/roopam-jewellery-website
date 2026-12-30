@@ -42,9 +42,9 @@
   const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   async function loadPublicProducts(){
     if(!db) return;
-    const {data,error}=await db.from("products").select("id,product_code,name,category,price,weight_g,description,image_urls").eq("is_published",true).order("created_at",{ascending:false});
+    const {data,error}=await db.from("products").select("id,product_code,name,category,price,weight_g,description,image_urls,stock_qty").eq("is_published",true).order("created_at",{ascending:false});
     if(error){$("product-grid").innerHTML='<div class="empty-state">The collection is temporarily unavailable.</div>';return;}
-    $("product-grid").innerHTML=data.length?data.map(p=>'<article class="product-card"><img loading="lazy" src="'+esc((p.image_urls||[])[0]||"")+'" alt="'+esc(p.name)+'"><div class="product-info"><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||"ROOPAM Collection")+'</p><div class="price">'+money(p.price)+'</div></div></article>').join(""):'<div class="empty-state">Our collection is being prepared. Please visit again soon.</div>';
+    $("product-grid").innerHTML=data.length?data.map(p=>'<article class="product-card"><img loading="lazy" src="'+esc((p.image_urls||[])[0]||"")+'" alt="'+esc(p.name)+'"><div class="product-info"><h3>'+esc(p.name)+'</h3><p>'+esc(p.category||"ROOPAM Collection")+'</p><div class="price">'+money(p.price)+'</div><small class="product-stock">'+(p.stock_qty>0?"Available":"Currently out of stock")+'</small><button class="button button-maroon add-cart" data-id="'+p.id+'" '+(p.stock_qty<1?"disabled":"")+'>'+ "Add to cart" +'</button></div></article>').join(""):'<div class="empty-state">Our collection is being prepared. Please visit again soon.</div>';
   }
   async function isAdmin(){
     if(!db)return false;
