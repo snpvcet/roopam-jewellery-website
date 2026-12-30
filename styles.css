@@ -39,3 +39,5 @@
 .add-cart{width:100%;margin-top:10px;padding:11px}
 .add-cart:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:800px){.admin-shop-tools{grid-template-columns:1fr}.cart-panel{padding:18px}.cart-row{grid-template-columns:1fr auto;gap:10px}.cart-row>strong{grid-column:2}.order-row{grid-template-columns:1fr auto}.order-row .order-status{grid-column:1/-1;justify-self:start}}
+
+.payment-qr[hidden],.admin-qr-preview[hidden],#payment-panel[hidden],#checkout-form[hidden]{display:none!important}
